@@ -1,0 +1,143 @@
+@import url(tabela_epis.css);
+@import url(insights.css);
+@import url(retirada.css);
+@import url(historico.css);
+@import url(historico_individual.css);
+@import url(importar.css);
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* BODY */
+body {
+    background: #f2f4f7;
+    color: #1f2937;
+}
+
+/* LAYOUT */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    padding: 32px 24px;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* MENU */
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 14px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover {
+    background: #111827;
+    color: #ffffff;
+}
+
+/* CONTEÚDO */
+.content {
+    flex: 1;
+    padding: 50px;
+}
+
+/* TÍTULOS */
+.content h1,
+.content h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* CARD */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    max-width: 900px;
+}
+
+/* FORM */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #111827;
+}
+
+/* BOTÃO */
+form button {
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: none;
+    background: #111827;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+form button:hover {
+    background: #000000;
+}
+/* barra de pesquisa */
+
+.pagina-tabela .search-input {
+    width: 100%;
+    max-width: 840px;
+    padding: 14px 18px;
+
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #111827;
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+}

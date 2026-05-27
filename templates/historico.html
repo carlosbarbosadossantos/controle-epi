@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<div class="pagina-tabela">
+    <div class="card">
+
+        <div class="header-tabela">
+            <h1>📋 Últimas Retiradas de EPI</h1>
+            <span class="total-registros">
+                Total exibido: {{ retiradas|length }}
+            </span>
+        </div>
+
+        {% if retiradas and retiradas|length > 0 %}
+        <div class="table-container">
+            <table class="epi-table">
+                <thead>
+                    <tr>
+                        <th>Funcionário</th>
+                        <th>Matrícula</th>
+                        <th>EPI</th>
+                        <th>Quantidade</th>
+                        <th>Observação</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in retiradas %}
+                    <tr>
+                        <td>{{ r.funcionario }}</td>
+
+                        <td>
+                            {% if r.matricula %}
+                            {{ r.matricula }}
+                            {% else %}
+                            <span class="sem-matricula">—</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ r.epi }}</td>
+
+                        <td>
+                            <span class="badge-qtd">
+                                {{ r.quantidade }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if r.descricao %}
+                            {{ r.descricao }}
+                            {% else %}
+                            <span class="sem-observacao">Sem observação</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="data-coluna">
+                            {{ r.data }}
+                        </td>
+                    </tr>
+                    <img src="data:image/png;base64,{{ r.assinatura }}" width="180">
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="estado-vazio">
+            <p>🚫 Nenhuma retirada registrada até o momento.</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

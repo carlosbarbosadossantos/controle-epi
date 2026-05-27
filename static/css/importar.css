@@ -1,0 +1,105 @@
+/* ============================= */
+/* PÁGINA IMPORTAR EPIs */
+/* ============================= */
+
+.pagina-tabela .card-importar {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* HEADER */
+.header-importar {
+    background: #111827;
+    color: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.header-importar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* FORM */
+.form-importar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-importar input[type="file"] {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.form-importar input[type="file"]:focus {
+    border-color: #111827;
+    box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.12);
+}
+
+/* BOTÕES */
+.btn-primary,
+.btn-secondary,
+.btn-voltar {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* IMPORTAR */
+.btn-primary {
+    background: #111827;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #000000;
+}
+
+/* EXPORTAR */
+.btn-secondary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background: #1e40af;
+}
+
+/* VOLTAR */
+.btn-voltar {
+    background: #6b7280;
+    color: #ffffff;
+}
+
+.btn-voltar:hover {
+    background: #4b5563;
+}
+
+.acoes-importar {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .pagina-tabela .card-importar {
+        margin: 20px;
+        padding: 20px;
+    }
+}

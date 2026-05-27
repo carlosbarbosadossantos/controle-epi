@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<div class="pagina-tabela">
+    <div class="card">
+
+        <div class="header-tabela">
+            <h1>📥 Importar EPIs via Excel</h1>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="form-importar">
+            <input type="file" name="arquivo" required>
+            <button type="submit" class="btn-primary">Importar</button>
+        </form>
+
+        <div class="acoes-importar">
+            <a href="/exportar" class="btn-secondary">Exportar EPIs para Excel</a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

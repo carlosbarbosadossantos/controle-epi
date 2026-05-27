@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<div class="card">
+    <h1>Cadastrar EPI</h1>
+    <form method="post" action="/cadastrar">
+        <input name="nome" placeholder="Nome do EPI" required>
+        <input name="ca" placeholder="CA" required>
+        <input type="number" name="quantidade" placeholder="Quantidade" required>
+        <button>Cadastrar</button>
+    </form>
+</div>
+
+{% endblock %}

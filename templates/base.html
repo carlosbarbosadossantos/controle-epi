@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de EPI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>EPI</h2>
+            <nav>
+                <a href="/cadastrar">📦 Cadastrar Estoque</a>
+                <a href="/retirada">📤 Retirada</a>
+                <a href="/tabela_epis">📋 EPIs Cadastrados</a>
+                <a href="/insights">📊 Insights</a>
+                <a href="/historico">📊 Historico</a>
+                <a href="/historico_individual">📊 Historico Individual</a>
+                <a href="/importar">📊 Importar/Exportar</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            {% block conteudo %}{% endblock %}
+        </main>
+
+    </div>
+
+</body>
+
+</html>

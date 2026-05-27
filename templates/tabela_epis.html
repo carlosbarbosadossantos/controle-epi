@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="pagina-tabela">
+
+    <h1>EPIs Cadastrados</h1>
+
+    <div class="card">
+
+        <!-- BARRA DE PESQUISA -->
+        <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar por nome ou CA..."
+            onkeyup="filtrarTabela()">
+
+        <!-- TABELA -->
+        <table class="epi-table" id="epiTable">
+            <thead>
+                <tr>
+                    <th>Nome do EPI</th>
+                    <th>CA</th>
+                    <th>Quantidade</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for epi in epis %}
+                <tr>
+                    <td>{{ epi.nome }}</td>
+                    <td>{{ epi.ca }}</td>
+                    <td>{{ epi.quantidade }}</td>
+                    <td>
+                        <form action="{{ url_for('deletar_epi', epi_id=epi.id) }}" method="post"
+                            onsubmit="return confirm('Tem certeza que deseja deletar este EPI?');">
+
+                            <button type="submit" class="btn-delete">
+                                🗑 Deletar
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/tabela.js') }}"></script>
+
+{% endblock %}
+
+
+
+
+

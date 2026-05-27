@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="card">
+
+    <h1>Retirada de EPI</h1>
+
+    <form method="POST" action="/retirar" autocomplete="off">
+
+        <!-- FUNCIONÁRIO -->
+        <div class="campo-autocomplete">
+
+            <label>Funcionário</label>
+
+            <input type="text" id="funcionario" placeholder="Pesquisar funcionário..." autocomplete="off" required>
+
+            <input type="hidden" name="funcionario_id" id="funcionario_id">
+
+            <div id="listaFuncionarios" class="lista-autocomplete"></div>
+
+        </div>
+
+        <!-- ASSINATURA -->
+        <div class="campo-assinatura">
+
+            <label>Assinatura</label>
+
+            <canvas id="canvasAssinatura" width="500" height="180"></canvas>
+
+            <input type="hidden" name="assinatura" id="assinatura">
+
+            <div class="botoes-assinatura">
+
+                <button type="button" onclick="limparAssinatura()">
+                    Limpar
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- EPI -->
+        <div class="campo-autocomplete">
+
+            <label>EPI</label>
+
+            <input type="text" id="epi" placeholder="Pesquisar EPI..." autocomplete="off" required>
+
+            <div id="listaEpis" class="lista-autocomplete"></div>
+
+            <input type="hidden" name="epi_id" id="epi_id">
+
+        </div>
+
+        <!-- CA -->
+        <div>
+
+            <label>CA</label>
+
+            <input type="text" id="ca_epi" placeholder="CA" readonly>
+
+        </div>
+
+        <!-- QUANTIDADE -->
+        <div>
+
+            <label>Quantidade</label>
+
+            <input type="number" name="quantidade" min="1" required>
+
+        </div>
+
+        <!-- OBS -->
+        <div>
+
+            <label>Observação</label>
+
+            <input type="text" name="descricao" placeholder="Observação opcional">
+
+        </div>
+
+        <button type="submit">
+            Registrar Retirada
+        </button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/retirada.js') }}"></script>
+
+{% endblock %}

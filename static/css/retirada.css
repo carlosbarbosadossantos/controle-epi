@@ -1,0 +1,203 @@
+/* ===============================
+   CARD
+================================ */
+.card {
+    max-width: 520px;
+    margin: 48px auto;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+}
+
+.card h1 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #111827;
+}
+
+
+/* ===============================
+   INPUTS / SELECT / BUTTON
+================================ */
+.card input,
+.card select {
+    width: 100%;
+    padding: 14px 79px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    color: #111827;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card input::placeholder {
+    color: #9ca3af;
+}
+
+.card input:focus,
+.card select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.08s ease;
+}
+
+.card button:hover {
+    background: #f70a0a;
+}
+
+.card button:active {
+    transform: scale(0.97);
+}
+
+
+/* ===============================
+   AUTOCOMPLETE
+================================ */
+.campo-autocomplete {
+    position: relative;
+    width: 100%;
+}
+
+.lista-autocomplete {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 16px 35px rgba(0,0,0,0.14);
+    z-index: 50;
+}
+
+
+/* itens do autocomplete */
+.lista-autocomplete div,
+.item-autocomplete {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #111827;
+    background: #ffffff;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lista-autocomplete div:not(:last-child) {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.lista-autocomplete div:hover,
+.item-autocomplete:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+
+/* ===============================
+   SCROLLBAR (DISCRETA)
+================================ */
+.lista-autocomplete::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lista-autocomplete::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.lista-autocomplete::-webkit-scrollbar-thumb {
+    background: #c7cbd1;
+    border-radius: 8px;
+}
+
+.lista-autocomplete::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+/* ===============================
+   EPI E CA LADO A LADO
+================================ */
+
+/* Esconde os labels visuais */
+.campo-autocomplete label {
+    display: none;
+}
+
+/* Apenas o bloco que contém #epi e #ca_epi */
+.campo-autocomplete:has(#epi) {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+/* Campo EPI */
+#epi {
+    flex: 1;
+}
+
+/* Campo CA */
+#ca_epi {
+    flex: 1;
+}
+
+/* Remove margin-bottom extra desses dois */
+#epi,
+#ca_epi {
+    margin-bottom: 0;
+}
+
+/* Adiciona texto interno visual caso não tenha placeholder */
+#epi::placeholder {
+    color: #9ca3af;
+}
+
+#ca_epi::placeholder {
+    color: #9ca3af;
+}
+
+.campo-assinatura {
+    margin-top: 15px;
+}
+
+#canvasAssinatura {
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    width: 112%;
+    max-width: 1000px;
+    height: 180px;
+    background: white;
+    cursor: crosshair;
+
+    touch-action: none;
+}
+
+.botoes-assinatura {
+    margin-top: 8px;
+    width: 112%;
+}
+
+.botoes-assinatura button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="pagina-historico">
+
+    <h1>Histórico Individual de Funcionário</h1>
+
+    <!-- BUSCA -->
+    <form method="POST" class="form-busca">
+
+        <div class="campo-autocomplete">
+
+            <input type="text" id="nome_funcionario" name="nome" placeholder="Digite o nome do funcionário..."
+                autocomplete="off" required>
+
+            <div id="listaFuncionarios" class="lista-autocomplete"></div>
+
+        </div>
+
+        <button type="submit">
+            Buscar
+        </button>
+
+    </form>
+
+    {% if funcionario %}
+
+    <!-- CARD FUNCIONÁRIO -->
+    <div class="card-funcionario">
+
+        <h2>{{ funcionario.nome }}</h2>
+
+        <p>
+            <strong>Matrícula:</strong>
+            {{ funcionario.matricula }}
+        </p>
+
+        <p>
+            <strong>Setor:</strong>
+            {{ funcionario.setor }}
+        </p>
+
+        <p>
+            <strong>Área:</strong>
+            {{ funcionario.area }}
+        </p>
+
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div class="card-historico">
+
+        <h3>EPIs Retirados</h3>
+
+        {% if historico %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>EPI</th>
+
+                    <th>CA</th>
+
+                    <th>Quantidade</th>
+
+                    <th>Descrição</th>
+
+                    <th>Data</th>
+
+                    <th>Assinatura</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in historico %}
+
+                <tr>
+
+                    <td>{{ item.epi_nome }}</td>
+
+                    <td>{{ item.ca }}</td>
+
+                    <td>{{ item.quantidade }}</td>
+
+                    <td>{{ item.descricao }}</td>
+
+                    <td>{{ item.data }}</td>
+
+                    <td>
+
+                        <button type="button" class="btn-assinatura" onclick="abrirAssinatura('{{ item.assinatura }}')">
+                            Ver Assinatura
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>
+            Nenhum EPI encontrado para este funcionário.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    {% elif request.method == "POST" %}
+
+    <p class="erro">
+        Funcionário não encontrado.
+    </p>
+
+    {% endif %}
+
+</div>
+
+<!-- MODAL ASSINATURA -->
+<div id="modalAssinatura" class="modal-assinatura">
+
+    <div class="modal-conteudo">
+
+        <span class="fechar-modal" onclick="fecharAssinatura()">
+            &times;
+        </span>
+
+        <img id="imagemAssinatura" src="" alt="Assinatura">
+
+    </div>
+
+</div>
+
+<script>
+
+    function abrirAssinatura(base64) {
+
+        document.getElementById(
+            "imagemAssinatura"
+        ).src = base64;
+
+        document.getElementById(
+            "modalAssinatura"
+        ).style.display = "flex";
+    }
+
+    function fecharAssinatura() {
+
+        document.getElementById(
+            "modalAssinatura"
+        ).style.display = "none";
+    }
+
+</script>
+
+<script src="{{ url_for('static', filename='js/historico_individual.js') }}"></script>
+
+{% endblock %}

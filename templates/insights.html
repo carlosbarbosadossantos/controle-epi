@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<div class="pagina-insights">
+
+    <div class="header-dashboard">
+        <h1>📊 Dashboard de Insights</h1>
+    </div>
+
+    <!-- CARDS KPI -->
+    <div class="insights-grid">
+
+        <div class="insight-card azul">
+            <span class="titulo">EPIs Cadastrados</span>
+            <span class="valor">{{ total_epis }}</span>
+        </div>
+
+        <div class="insight-card vermelho">
+            <span class="titulo">Total de Retiradas</span>
+            <span class="valor">{{ total_retiradas }}</span>
+        </div>
+
+        <div class="insight-card azul-claro">
+            <span class="titulo">Itens Retirados</span>
+            <span class="valor">{{ total_itens_retirados }}</span>
+        </div>
+
+    </div>
+
+    <!-- ALERTAS INTELIGENTES -->
+    <div class="alertas-grid">
+        {% for nome, qtd in estoque_alertas %}
+        {% if qtd <= 5 %} <div class="alerta-card">
+            ⚠ Estoque baixo: <strong>{{ nome }}</strong> ({{ qtd }} unidades)
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+
+<!-- GRÁFICOS -->
+<div class="graficos-grid">
+
+    <div class="grafico-card">
+        <div class="grafico-header">
+            <h3>Estoque Atual por EPI</h3>
+        </div>
+        <canvas id="graficoEstoque"></canvas>
+    </div>
+
+    <div class="grafico-card">
+        <div class="grafico-header">
+            <h3>Retiradas por EPI</h3>
+        </div>
+        <canvas id="graficoRetiradas"></canvas>
+    </div>
+
+</div>
+
+</div>
+
+<!-- DADOS VINDOS DO FLASK -->
+<script>
+    const estoqueLabels = {{ estoque_labels | tojson }};
+    const estoqueValores = {{ estoque_valores | tojson }};
+    const retiradaLabels = {{ retirada_labels | tojson }};
+    const retiradaValores = {{ retirada_valores | tojson }};
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+
+{% endblock %}

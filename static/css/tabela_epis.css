@@ -1,0 +1,123 @@
+/* ============================= */
+/* PÁGINA DA TABELA DE EPIs */
+/* ============================= */
+
+.pagina-tabela .card {
+    max-width: 1100px;
+}
+
+/* BARRA DE PESQUISA – PREMIUM */
+.pagina-tabela .search-input {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 18px;
+
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.pagina-tabela .search-input::placeholder {
+    color: #9ca3af;
+}
+
+.pagina-tabela .search-input:focus {
+    border-color: #111827;
+    box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.12);
+}
+
+/* TABELA */
+.pagina-tabela .epi-table {
+    width: 100%;
+    margin-top: 24px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* CABEÇALHO */
+.pagina-tabela .epi-table thead {
+    background: #111827;
+    color: #ffffff;
+}
+.pagina-tabela .epi-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* PONTA ESQUERDA */
+.pagina-tabela .epi-table thead th:first-child {
+    border-top-left-radius: 10px;
+}
+
+/* PONTA DIREITA */
+.pagina-tabela .epi-table thead th:last-child {
+    border-top-right-radius: 10px;
+}
+
+
+/* LINHAS */
+.pagina-tabela .epi-table td {
+    padding: 16px;
+    color: #374151;
+}
+
+.pagina-tabela .epi-table tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+    transition: background 0.2s ease;
+}
+
+.pagina-tabela .epi-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* QUANTIDADE */
+.pagina-tabela .epi-table td:last-child {
+    font-weight: 600;
+}
+
+/* TABELA VAZIA (opcional depois) */
+.pagina-tabela .epi-table tbody tr td {
+    vertical-align: middle;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .pagina-tabela .epi-table thead {
+        display: none;
+    }
+
+    .pagina-tabela .epi-table tr {
+        display: block;
+        margin-bottom: 16px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+    .pagina-tabela .epi-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 12px;
+    }
+}
+.btn-delete {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
